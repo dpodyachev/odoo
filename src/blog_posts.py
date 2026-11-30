@@ -849,3 +849,6 @@ from blog_post_usefulmods import USEFULMODS_POST as _C43  # noqa: E402  (en, de,
 from blog_post_sapecc import SAPECC_POST as _C44  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
 POSTS += [_C41, _C42, _C43, _C44]
 # Статьи 41–44 (25.11.2026): Oracle → Odoo, связывание процессов, полезные модули по областям, SAP ECC 2027.
+from blog_post_growth import GROWTH_POST as _C45  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
+POSTS.append(_C45)
+# Статья 45 (30.11.2026): четыре пути роста бизнеса, понимание клиента, собственное видение; примеры – истории клиентов Odoo.

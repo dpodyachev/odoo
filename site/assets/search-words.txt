@@ -1,4 +1,4 @@
-# 4712 words from 55 English pages (110 sections); dropped as too common (> 95% of pages): abort absolute academy accepting accident according accordingly accountant acsone act actively ad adapted adapting addin adding addition adjust adjusted adjustment adm adopted adopting ads advantage advantages adventure advisers advisors agency agents agreement ahead aktienkurs alertmanager align alongside anabin analysts android announce announced annoying annually apm apparently appends apple appliances applications applies appointment approves approving april archived argue arrangement arrive arrived arrives art association associations assume asymmetry attempt attempts auditors audits authorities authority autocomplete automates autumn averaged averages avoided avv backported balancer balancers ballot bar bare baseline beginning behave belonged benchmark berater binding bitwarden blanket boms bookings bookmark bothers bottleneck bottom bounces brand breaches breakdown briefly brings broke brokers brownfield browsers brute bug bundle burns businesses buyer bwa bypassed bypassing cable cached caching cadvisor caf calculate called calling campaign cancels canteens capturing carefully careless carried catalogue catches catching caught cdns ceilings central centres centrum ceremony certification certkit chairs charged charges chatty cheapest checkbox checkpoints chemicals chf children chooses chrome chunks clarify clauses cleaned cleaner cleaning cleanly cleans clearer clicking clickjacking clicks closes cnc codes coincide collation colleague collide combination comfort coming commented committed comparable compatible compiling complains compliance complicated component components compresses compromised computed computes conditions configurator confirming conflicting confusing connector connectors considerably consignment consistent consists console consoles consultant consumer consumes consumption contabo containing continuations continuous continuously contractors contracts conversations conversion corrections correctly costly counterpart counters course cover covered craft craftsmen crashes credential crew cross crosses currencies currently customised dach damage dat daylight dba deactivates deadline deadlocks deal dealers death december decides deciding declared decorated deduct deduplicates defence define degree delays deleted deletes deleting delivers dependency dependent deploying derive describe described descriptions deserves designed desk desktop destination detailed details determine detours developed developing dies differed difference differences differently digests digit digits direction disable disadvantages disappear disconnects discount discounts dishonest disks distrust distrusted divided dnsmasq doable doctors door downloads dozen dozens dpa dr drafts dunning dynamics easier ebinterface edges edition editions effectively electromechanics electronic elevated elk embedded embeds emergencies emergency emptied enables ending endurance engineering enlarge enquiry enrichment enrolled ensures entered epc equivalent escape especially essentially essentials estate estimates estimating euro european evaluation eventually everyday exact exceeding excellent excerpts excluding exits expect expensive experiments explains explicitly exposing exposure expressions extends extracts extras eye eyes factur failing falls fastest fault feature features feb federal feed feeds feel feels fees fell fifteen fight figure filling fills filters finance finished finishes firewalls flat flexibility floods floor following food footnote footnotes forces forecast forget forgets forgetting formatting foundation fourteen fr fraction fragile framework freed frees frequent fri fritz frozen fuse future gains gave generating generation geoip gigabytes girocode gitea global goals goods government grade greek greenfield ground grown guarantee guarantees guess guesses guesswork guid hacker hairdressers handed handled handling hands hangs happen happy hardening harder hashes hdd healthchecks hear heavily held helper hgb hides holds hope hops hostile hotkey hu hub hunting hurts iana iap icon icu ideal ideally identically identifying ignore ignores implement implementations imported importing impossible inactive includes incommon inconsistencies inconsistently increases indian individually information infrastructure inherited inode inserted inserts installing instruction insurance integrate interception intercompany interrupt interrupted involved irrelevant issued issuers jan january journals july jump justify kassensichv keepassxc kernel keyword killer kills knowing kosit kostenloses kuma kvm kyiw labour lack landscapes largely lasting layers layouts leading leak leasing leaving ledgers lengths leopard lessons letter licensed lifetime likes literal living loaded locale localisations locally locking locks loggers logic logical looked looping losing lost lowering luftfahrt lump mailboxes mailing maintained maintainer maintains malicious managers manages mandate manually manuals manufacturer mapped mar march mark markdown marked market masked masterclass matched mdn meant meantime measured measurements measuring meet meeting meetings meets mention mentions menus merger merging met metadata metric middle middleware mileage millions milliseconds mirror mixing modern modification monitors monolith mounts mouse multilingual multiply multitenant mwst naively narrows needless negligible neighbour neighbours nerves neutralisation neutralising news newsletter newsletters nfs night noisy normally noted notes notice noticeably noticed notices obligation obligations occupy occur ocr oder offered officially offs oltp ongoing oops opens opinions opposite ordinary outages outputs outwards overbooked overloaded overridden overrides oversized overviews overwriting owasp owe owners pace pair parallelism parents particular parties passed passwordless patches pauses peak pep peppol perfect period permanently personnel pfsense pg pharma picks picture pictures piece pile piling pipedrive pitfall placeholder platforms playbook plugged polling polls pooler portable ported porting posting postings postponed posts potentially practically practised preferably preise premier prepaid preparation prepayment press pretend prevent preventable prevents principle prints prior processed processing processor produce produced produces profiles profiling program programming promise promises proof properly prospect protocols prove proven provision publicly publishes pulls purchased pushed puts pythons qa qr qualys queues quirks quotes ramp ranking rare rarer reactions reacts realistic realistically reality reasons rebind reboot rebuilding receives recently reception rechnungswesen recipes recomputations recomputed recomputes recorded recording recover recoverable redacted redirection redistribution reduce refer referential refers refined refreshed refresher refreshes refusal regardless registrar registration registrations regulation rehearsals rehearsed reisemedizin reissue rejects relative relay released releases relevant reliable reloaded reloading remained remains remembers reminder reminders remotely removing renamed rendering renders renewing renews reordering repeatedly replaceable replaces replicate replicated reply reported repos repositories requires reserves resolves resource responds responsibility responsible restarting restorable retail retiring retried rettungsdienst returned returns retyping reuse revenue reviewed reviews revoke rework rewritten rising riskier risks risky roadmap robot robust rolling rollout rolls roots rsa rush safer salaries salons sandbox savvy scalability scales scanned scarce schnittstelle scoring screens screenshot screenshots scss se searchable sectors secured selection selects sells sense sensitive sentence separates sequence sequences serializationfailure series serious seriously sets shape shipments shortest showed signatures signing signs silts simpler simplest simplified singleton sistrix skill skills slack slightly slip slowdown slowly slows smallest sms sni soak softer sold solve solved solves sooner sound sounds speak speaks specialised speeds spellings spend spike spot spreadsheets stable stand stands states statutory stayed stealing sterreich sticky stood storing strange strategy stress stripe strips strong stuck subdomains submission substituted subtitles succeeded sudden suddenly suffixes suggested suggestion suggests suitable suiteanalytics suited suitescript suits summarised sums supplied supports surface surprise surveys suspected sustained swapping swaps switched switches symlink synchronisations synchronises syncing syncs system tablet tailor talks tecdoc technological tell temporarily terminating terms testable testers theft thirds thorough thresholds thunderbird tick ticked ticker ticket ticks timelines timeouts timestamps tl topic topics touches touching tpc traceable traced tracked trademark trademarks trades trail train trainer transcript transferring transmitted transparency transparent treat trends triage trick tricks tried trigger triggered trucks trusting turned turnover turns tutorials twelve twenty typically ukrainian umlauts unalterable understanding unencrypted unexpected unexpectedly unfamiliar unfreezing uninstall uniqueness university unpacked unpleasant unprotected unreachable unrecognisable unsure untouched unusable uplink uploaded usable usb usd ust vacuuming vague validate validated validates validating validator valuable valued variable variation vcpus vds vehicles vendors verfahrensdokumentation verified versioned visitor visits visualiser visually voip volunteers vulnerability wanted warns warranty watched watches waves weak weakens webshop weighted welcome wheels widely widget widgets wiki willingness win withdrawn wizard wms wonder word workload workspaces workstation world worth worthless wrote xpath zabbix
+# 4780 words from 56 English pages (111 sections); dropped as too common (> 95% of pages): abort absolute academy accepting accident according accordingly accountant accountants acsone act actively ad adapted adapting addin adding addition adjust adjusted adjustment adm adopted adopting ads advantage advantages adventure advisers advisors agency agents agreement aktienkurs alertmanager align alongside anabin analysts android announce announced annoying annually apm apparently appends apple appliances applications applies appointment approve approves approving april archived argue arrangement arrive arrived arrives art artwork assembly assistant association associations assume asymmetry attempt attempts auditors audits authorities authority autocomplete automates autumn averaged averages avoided avv backported balancer balancers ballot bar bare baseline beginning behave belonged benchmark berater binding bitwarden blanket bookings bookmark bothers bottleneck bottom bounces brand breaches breakdown briefly brings broke brokers brownfield browsers brute bug bundle burns businesses buyer bwa bypassed bypassing cable cached caching cadvisor caf calculate called calling campaign canadian cancels canteens capturing carefully careless carried catalogue catches catching caught caused cdns ceilings central centres centrum ceremony certification certkit chairs charged charges chatty cheapest checkbox checkpoints chemicals chf children chooses chrome chunks clarify clauses cleaned cleaner cleaning cleanly cleans clearer clicking clickjacking clicks closes cnc codes coincide collation colleague collide combination comfort coming commented committed comparable comparing compatible competes compiling complains complaints compliance complicated component components compresses compromised computed computes conditions configurator confirming conflicting confusing connector connectors considerably consignment consistent consistently consists console consoles consultant consumer consumes consumption contabo containing continuations continuous continuously contractors contracts conversations conversion copying corrections correctly costly counterpart counters course cover covered cr craft craftsmen crashes credential crew cross crosses currencies currently customised dach damage dat daylight dba deactivates deadline deadlocks deal dealers death december decides deciding declared declined decorated deduct deduplicates defence define degree delays deleted deletes deleting delivers dependency dependent deploying derive describe described descriptions deserves designed desk desktop destination detailed details determine detours developed developing die dies differed difference differences differently digests digit digits direction disable disadvantages disappear disconnects discount discounts dishonest disks distributor distrust distrusted divided dnsmasq doable doctors door downloads dozen dozens dpa dr drafts dunning dynamics easier ebinterface edges edition editions effectively electromechanics electronic elevated eliminated elk embedded embeds emergencies emergency emptied enables ending endurance enlarge enquiries enquiry enrichment enrolled ensures entered epc equivalent escape especially essentially essentials estate estimates estimating euro european evaluation eventually everyday exact exceeding excellent excerpts excess excluding exits expect experiments expert explains explicitly exposing exposure expressions extends extracts extras eye eyes factur failing falls fastest fault feature features feb federal feed feeds feel feels fees fell fifteen fight figure filling fills filters finance finished finishes firewalls flat flexibility floods following food footnote footnotes forces forecast forget forgets forgetting formatting foundation fourteen fr fraction fragile framework freed frees french frequent fri fritz frozen fulfils fuse future gains gave generating generation geoip gigabytes girocode gitea global goals goods government grade greek greenfield grew ground grown guarantee guarantees guess guesses guesswork guid hacker hairdressers halved handed handled handling hands hangs haply happen happy hardening harder hashes hdd healthchecks hear heavily held helper hgb hides holds hope hops hostile hotkey hu hub hunting iana iap icon icu ideal ideally identically identifying ignore ignores implement implementations imported importing impossible inactive includes incommon inconsistencies inconsistently increases indian individually information infrastructure inherited ink inode inserted inserts installing instruction insurance integrate interception intercompany interrupt interrupted involved irrelevant issued issuers jan january journals july jump justify kassensichv keepassxc kernel keyword killer kills kits knowing kosit kostenloses kuma kvm kyiw labour lack landscapes largely lasting layers layouts leading leak leasing leaving ledgers lengths leopard lessons letter licensed lies lifetime likes literal living loaded locale localisations locally locking locks loggers logic logical looked looping losing lowering luftfahrt lump mailboxes mailing maintained maintainer maintains maker malicious managers manages mandate manually manuals manufacturer mapped march mark markdown marked market masked masterclass matched mdn meant meantime measured measurements measuring meet meeting meetings meets mention mentions menus merger merging met metadata middle middleware mileage million millions milliseconds mirror mistaken mixing modern modification monitors monolith mounts mouse multilingual multiply multitenant mwst naively narrows needless negligible neighbour neighbours nerves neutralisation neutralising news newsletter newsletters nfs night noisy normally noted notes notice noticeably noticed notices obligation obligations occupy occur ocr oder offered officially offs oltp ongoing oops opens opinions opposite ordinary outages outputs outwards overbooked overloaded overridden overrides oversized overtake overviews overwriting owasp owe owners pace packaging pair parallelism parents particular parties passed passwordless patches pauses peak pep peppol perfect period permanently personnel pfsense pg pharma photovoltaic picks picture pictures piece pile piling pipedrive pitfall placeholder platforms playbook plugged polling polls pooler portable ported porting portuguese posting postings postponed posts potentially practically practised preferably preise premier prepaid preparation prepayment press pretend prevent preventable prevents principle prints prior processed processing processor produce produced produces profiles profiling program programming promise promises proof properly prospect protocols prove proven provision publicly publishes pulls purchased pursuing pushed puts pythons qa qr qualities qualys queues quirks quotes ramp ranking rare rarer reactions reacts realistic realistically reality rebind reboot rebuilding receives recently reception rechnungswesen recipes recomputations recomputed recomputes recorded recording recover recoverable redacted redirection redistribution reduce refer referential refers refined refreshed refresher refreshes refusal regardless registrar registration registrations regulation rehearsals rehearsed reisemedizin reissue rejects relative relay released releases relevant reloaded reloading remained remains remembers reminder reminders remotely removing renamed rendering renders renewing renews reordering repeatedly replaceable replaces replicate replicated reply reported repos repositories reprints requested requires reserves resolves resource responds responsibility responsible restarting restorable retail retiring retried rettungsdienst returned retyping reuse reviewed reviews revoke rewritten rising riskier risks risky roadmap robot robotics robust rolling rollout rolls roots rsa rush safer salaries salons sandbox savvy scalability scales scanned scarce schnittstelle scores scoring scratches screens screenshot screenshots scss se searchable sectors secured segments selection selects sells sense sensitive sentence separates sequence sequences serializationfailure series serious seriously sets sevenfold shape shipments shortest showed signals signatures signing signs silts simpler simplest simplified singleton sistrix skill skills slack slightly slip slowdown slowly slows smallest sms sni soak softer sold solve solved solves sooner sound sounds speak speaks specialised speeds spellings spend spike spot spreadsheets stable stand stands states statutory stayed stealing sterreich sticky stood stories storing story strange stress stripe strips strong structured stuck subdomains submission substituted subtitles succeeded sudden suddenly suffixes suggested suggestion suggests suitable suiteanalytics suited suitescript suits summarised sums supplied supports surface surprise suspected sustained swapping swaps switched switches symlink synchronisations synchronises syncing syncs system tablet tailor talks tecdoc technological tecnisata tell temporarily terminating terms testable testers theft thirds thorough thresholds thunderbird tick ticked ticker ticks timelines timeouts timestamps tl topic topics touches touching tpc traceable traced tracked trademark trademarks trades trail train trainer transcript transferring transmitted transparent treat trends triage trick tricks tried trigger triggered trucks trusting turned turnover turns tutorials twelve twenty typically ukrainian umlauts unalterable uncertainty unencrypted unexpected unexpectedly unfamiliar unfreezing uninstall uniqueness university unpacked unpleasant unprotected unreachable unrecognisable unsure untouched unusable uplink uploaded usable usb usd ust vacuuming vague validate validated validates validating validator valuable valued variable variation vcpus vds vehicles vendors verfahrensdokumentation verified versioned visitor visits visualiser visually voip voltaneo volunteers vulnerability wanted warns warranty watched watches waves weak weakens webshop weighted welcome went wheels widely widget widgets wiki willingness withdrawn wizard wms wonder word workload workspaces workstation world worth worthless wrote xpath zabbix
 2027.pp.ua
 4hana
 a-za-z
@@ -50,6 +50,7 @@ actions/checkout
 actions/pipelines
 activate
 active
+active_test
 activities
 activity
 actual
@@ -102,6 +103,7 @@ agpl-3
 agree
 agree-tos
 agreed
+ahead
 ai
 akquise
 alarm
@@ -136,6 +138,7 @@ amount
 amount_residual
 amount_residual_signed
 amount_total
+amount_untaxed
 amounts
 ampere
 analysed
@@ -407,6 +410,7 @@ boards
 body
 body_bytes_sent
 bom
+boms
 booking
 bookkeeping
 books
@@ -474,6 +478,8 @@ buy
 buying
 buys
 bw
+by_customer
+by_customer.items
 by_type
 by_type.get
 bydesign
@@ -624,6 +630,7 @@ cl_waiting
 clash
 class
 classic
+classify
 clat
 claude
 clause
@@ -667,6 +674,7 @@ collaborators
 collect
 collected
 collecting
+collections
 collective
 collector
 collects
@@ -701,6 +709,9 @@ compares
 comparison
 comparisons
 compatibility
+competition
+competitor
+competitors
 compile
 complete
 completely
@@ -767,12 +778,14 @@ containers
 contains
 content
 content-type
+context
 continue
 continues
 contra
 contract
 contractor
 contrib
+contributes
 contributors
 control
 controllers
@@ -845,6 +858,7 @@ cron_name
 cron_process
 crons
 crontab
+cross-department
 cross-site
 crt
 crt.sh
@@ -919,6 +933,7 @@ datas
 dataset
 datasources
 date
+date_closed
 date_created
 date_done
 date_order
@@ -973,6 +988,7 @@ dead_pct
 deadlines
 deadlock
 deadlock_timeout
+deals
 debian
 debian/ubuntu
 debit
@@ -991,11 +1007,13 @@ decisions
 decode
 dedicated
 deep
+deeply
 def
 default
 default_lang
 default_pool_size
 default_transaction_read_only
+defaultdict
 defaults
 defined
 definition
@@ -1009,6 +1027,7 @@ delimiter
 deliver
 delivered
 delivered-but-not-invoiced
+delivered-not-invoiced
 deliveries
 delivery
 delivery-carrier
@@ -1085,6 +1104,7 @@ dirty
 disabled
 disables
 disappears
+discipline
 disclosure
 discontinued
 discounted
@@ -1174,10 +1194,12 @@ e-invoices
 e-invoicing
 e-mail
 e-mails
+e-signature
 e2-micro
 eab
 earlier
 earliest
+earns
 easily
 eat
 eaten
@@ -1246,6 +1268,7 @@ ends
 enforce
 enforced
 engine
+engineering
 english
 enhancement
 enqueued
@@ -1347,8 +1370,10 @@ exp
 exp_list
 expected
 expected.items
+expected_revenue
 expects
 expenses
+expensive
 experience
 expire
 expired
@@ -1486,6 +1511,7 @@ flag
 flags
 flight
 float
+floor
 flow
 flows
 flush
@@ -1496,6 +1522,7 @@ fname
 folder
 folders
 follow
+follow-up
 followers
 follows
 fonts
@@ -1709,6 +1736,7 @@ heavy
 hel1
 help
 helpdesk
+helpdesk.ticket
 helpdesk_mgmt
 helps
 hetzner
@@ -1774,6 +1802,7 @@ human
 hundred
 hundreds
 hup
+hurts
 hypercare
 hyperdrive
 hypervisor
@@ -1824,6 +1853,7 @@ important
 importerror
 imports
 imports/reports
+improvement
 in-app
 in-house
 in/out
@@ -1908,6 +1938,7 @@ inv
 invalid
 inventory
 inventory-adjustment
+inventory/mrp
 investor
 invisible
 invoice
@@ -2095,6 +2126,8 @@ letsencrypt
 letters
 level
 levels
+lever
+levers
 lgpl
 lgpl-3
 lgpl/agpl
@@ -2217,8 +2250,11 @@ looking
 looks
 loop
 loops
+lose
 loses
 loss
+lost
+lost_reason_id
 lower
 lowercase
 lowest
@@ -2281,6 +2317,7 @@ many2one
 map
 mapper
 mapping
+mar
 margin
 margins
 marketing
@@ -2352,6 +2389,7 @@ meta
 metas
 method
 methods
+metric
 metrics
 mgmt
 mib
@@ -2427,6 +2465,7 @@ month-end
 monthly
 moos
 morning
+most_common
 mount
 mounted
 mountpoint
@@ -2708,6 +2747,7 @@ omr
 on-hand
 on-premise
 on-site
+on-time
 on/off
 on_error_stop
 on_start
@@ -2744,6 +2784,7 @@ operators
 opinion
 opl
 opl-1
+opportunities
 opportunity
 ops
 opt
@@ -2757,6 +2798,7 @@ options
 oracle
 oracle_cust
 order
+order-to-shop-floor
 order_id
 order_line
 ordered
@@ -3126,6 +3168,7 @@ privileges
 privkey
 privkey.pem
 pro
+probability
 probe
 probe_ssl_earliest_cert_expiry
 problem
@@ -3165,6 +3208,7 @@ promtail
 proper
 properties
 property
+propose
 protect
 protected
 protection
@@ -3344,6 +3388,8 @@ reads
 ready
 ready-made
 reason
+reasons
+reasons.most_common
 reassign
 reassign/drop
 rebuild
@@ -3377,6 +3423,7 @@ recovery
 recreate
 recreates
 recruitment
+recurring
 recycled
 red
 redirect
@@ -3413,6 +3460,8 @@ reject
 rejected
 relation
 release
+reliability
+reliable
 relid
 relkind
 relname
@@ -3544,14 +3593,18 @@ retry_after
 retrying
 return
 returning
+returns
+rev
 revalues
 revealing
+revenue
 reverse
 reversed
 review
 revoked
 revokes
 revoking
+rework
 rewrite
 rewrites
 rewriting
@@ -3649,6 +3702,7 @@ sale
 sale.order
 sale.report_saleorder
 sale_custom
+sale_margin
 sale_order
 sale_order_line
 sale_order_line_order_id_fkey
@@ -3698,6 +3752,8 @@ scope
 score
 scram
 scram-sha-256
+scrap
+scrap/rework
 scratch
 screen
 script
@@ -3844,6 +3900,7 @@ shipping
 shipping-carrier
 ships
 shop
+shop/portal
 shopify
 shops
 shopware
@@ -4068,6 +4125,7 @@ store_true
 stored
 stores
 straight
+strategy
 strato
 stream
 streaming
@@ -4115,6 +4173,8 @@ support.sap.com
 supported
 suppress
 surprises
+survey
+surveys
 survive
 survives
 sv
@@ -4165,6 +4225,7 @@ tables
 tac
 tackle
 tag
+tag_ids
 tags
 tail
 talk
@@ -4239,6 +4300,7 @@ throw
 throw-away
 thumb
 thursday
+ticket
 tickets
 tidier
 tier
@@ -4325,6 +4387,7 @@ transient
 transition
 translated
 translations
+transparency
 transport
 trap
 traps
@@ -4388,6 +4451,7 @@ unclear
 undefined
 underscore
 understand
+understanding
 undo
 uninstalled
 uniq
@@ -4408,6 +4472,7 @@ unplan
 unset
 unsuccessful
 unsupported
+untaxed
 unternehmen
 untrusted
 untrusted-root
@@ -4519,6 +4584,7 @@ virt
 virtual
 virtualhost
 visible
+vision
 visitors
 visualisation
 vmstat
@@ -4578,6 +4644,7 @@ webhooks
 webroot
 website
 website.rewrite
+website/ecommerce
 website/info
 websocket
 websockets
@@ -4607,6 +4674,7 @@ wi-fi
 wide
 wildcard
 wildcards
+win
 window
 windows
 wins
