@@ -852,3 +852,6 @@ POSTS += [_C41, _C42, _C43, _C44]
 from blog_post_growth import GROWTH_POST as _C45  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
 POSTS.append(_C45)
 # Статья 45 (30.11.2026): четыре пути роста бизнеса, понимание клиента, собственное видение; примеры – истории клиентов Odoo.
+from blog_post_payment import PAYMENT_POST as _C46  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
+POSTS.append(_C46)
+# Статья 46 (05.12.2026): подключение платёжной системы к Odoo 17 – провайдеры, тестовый режим, webhook-и, сверка, свой провайдер.
