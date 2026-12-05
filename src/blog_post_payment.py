@@ -2,7 +2,7 @@
 # где платят (портал счёта, payment link, магазин), тестовый режим, webhook-и и их проверка, что происходит после
 # оплаты (транзакция → платёж → сверка со счётом), ловушки, свой провайдер (LiqPay и т.п.).
 # Факты сверены по исходникам Odoo 17 Community (addons payment, payment_stripe, payment_mollie, payment_paypal,
-# account_payment); реальных платежей для статьи не проводили. Языки: en, de, ru, uk; fr/el – английская версия.
+# account_payment); реальных платежей для статьи не проводили. 05.12.2026: таблица комиссий, LiqPay, ссылки на провайдеров. Языки: en, de, ru, uk; fr/el – английская версия.
 
 PAYMENT_POST = {
     "slug": "odoo-payment-provider-setup-stripe-mollie-paypal-webhooks-test-mode",
@@ -114,6 +114,14 @@ class LiqPayController(http.Controller):
         ("Odoo 17 documentation: Payment providers", "https://www.odoo.com/documentation/17.0/applications/finance/payment_providers.html"),
         ("Odoo 17 documentation: Stripe", "https://www.odoo.com/documentation/17.0/applications/finance/payment_providers/stripe.html"),
         ("Stripe: test cards", "https://docs.stripe.com/testing"),
+        ("Stripe – prices (Germany)", "https://stripe.com/de/pricing"),
+        ("Mollie – prices (Germany)", "https://www.mollie.com/de/pricing"),
+        ("PayPal – fees for businesses (Germany)", "https://www.paypal.com/de/business/fees"),
+        ("Adyen – prices", "https://www.adyen.com/de_DE/preise"),
+        ("Worldline – online payments", "https://worldline.com/"),
+        ("Payone (Worldline in Germany) – online payment solutions", "https://www.payone.com/DE-de/bezahlloesungen/online-loesungen"),
+        ("LiqPay – tariffs (Ukraine)", "https://www.liqpay.ua/tariffs"),
+        ("LiqPay – API documentation, sandbox, test cards", "https://www.liqpay.ua/en/doc/api/testing"),
         ("Odoo 17 source: payment_stripe controller (webhook check)", "https://github.com/odoo/odoo/blob/17.0/addons/payment_stripe/controllers/main.py"),
         ("Blog: How Odoo connects business processes (quote-to-cash)", "@blog:odoo-connect-business-processes-quote-to-cash-procure-to-pay-interfaces"),
         ("Blog: Odoo and DATEV step by step", "@blog:odoo-datev-export-step-by-step-community-enterprise"),
@@ -123,10 +131,12 @@ class LiqPayController(http.Controller):
 
 
 def _d(title, summary, intro, note, h, which_p, which_table, where_ul, steps, urls_p, after_p, after_ol, verify_p,
-       traps_ul, check_p, own_p, own_ul, closing, links):
+       traps_ul, check_p, own_p, own_ul, closing, links, fees=None):
+    fees_body = [("h", fees["h"]), ("p", fees["p"]), ("table", fees["table"]), ("p", fees["calc_p"]), ("ul", fees["calc"]),
+                 ("note", fees["note"])] if fees else []
     return {"title": title, "summary": summary, "body": [
         ("p", intro), ("note", note),
-        ("h", h[0]), ("p", which_p), ("table", which_table),
+        ("h", h[0]), ("p", which_p), ("table", which_table)] + fees_body + [
         ("h", h[1]), ("ul", where_ul),
         ("h", h[2]), ("ol", steps),
         ("p", urls_p), ("code", "urls"),
@@ -138,6 +148,80 @@ def _d(title, summary, intro, note, h, which_p, which_table, where_ul, steps, ur
         ("h", h[8]), ("p", closing),
         ("links", links)]}
 
+
+# Комиссии сверены 05.12.2026 по страницам тарифов (stripe.com/de/pricing, mollie.com/de/pricing, paypal.com/de – 2,99 % +
+# 0,39 €, adyen.com/de_DE/preise, liqpay.ua/tariffs; Worldline: публичного тарифа для DE нет, пример – Швейцария).
+_FT = {
+    "en": [["Provider", "Cards (EEA consumer)", "Other examples", "Fixed costs"],
+           ["Stripe", "1.5 % + €0.25", "premium EEA cards 2.8 % + €0.25 · UK 2.5 % + €0.25 · non-EEA 3.15 % + €0.25 (+2 % with currency conversion) · SEPA Direct Debit €0.35 · Klarna from 2.99 % + €0.35 · chargeback €20", "none"],
+           ["Mollie", "1.8 % + €0.25", "business cards 2.9 % + €0.25 · non-EEA 3.25 % + €0.25 · SEPA Direct Debit €0.35 · bank transfer €0.25 · Klarna 2.99 % + €0.35 · PayPal: PayPal fee + €0.10", "none"],
+           ["PayPal", "–", "PayPal Checkout in Germany 2.99 % + €0.39 · payers from the UK +1.29 %, from other non-EEA countries +1.99 %", "none"],
+           ["Adyen", "€0.11 + interchange++ + 0.60 %", "SEPA Direct Debit €0.11 + €0.27 · interchange is passed through (in Europe roughly 0.3–0.4 %)", "minimum invoice depending on industry"],
+           ["Worldline", "individual", "example Switzerland (E-Payments): 1.7 % + CHF 0.19; in Germany via Payone, on request", "depends on contract"],
+           ["LiqPay", "Ukrainian cards 1.3 %", "foreign cards 2 % · individual tariff by volume", "none"]],
+    "de": [["Anbieter", "Karten (EWR, Privatkunden)", "Weitere Beispiele", "Fixkosten"],
+           ["Stripe", "1,5 % + 0,25 €", "Premium-Karten EWR 2,8 % + 0,25 € · UK 2,5 % + 0,25 € · außerhalb EWR 3,15 % + 0,25 € (+2 % bei Währungsumrechnung) · SEPA-Lastschrift 0,35 € · Klarna ab 2,99 % + 0,35 € · Rückbuchung 20 €", "keine"],
+           ["Mollie", "1,8 % + 0,25 €", "Firmenkarten 2,9 % + 0,25 € · außerhalb EWR 3,25 % + 0,25 € · SEPA-Lastschrift 0,35 € · Überweisung 0,25 € · Klarna 2,99 % + 0,35 € · PayPal: PayPal-Gebühr + 0,10 €", "keine"],
+           ["PayPal", "–", "PayPal Checkout in Deutschland 2,99 % + 0,39 € · Zahler aus UK +1,29 %, aus anderen Ländern außerhalb EWR +1,99 %", "keine"],
+           ["Adyen", "0,11 € + Interchange++ + 0,60 %", "SEPA-Lastschrift 0,11 € + 0,27 € · Interchange wird durchgereicht (in Europa ca. 0,3–0,4 %)", "Mindestrechnung je nach Branche"],
+           ["Worldline", "individuell", "Beispiel Schweiz (E-Payments): 1,7 % + CHF 0,19; in Deutschland über Payone, auf Anfrage", "je nach Vertrag"],
+           ["LiqPay", "ukrainische Karten 1,3 %", "ausländische Karten 2 % · individueller Tarif nach Volumen", "keine"]],
+    "ru": [["Провайдер", "Карты (ЕЭЗ, частные)", "Другие примеры", "Постоянные расходы"],
+           ["Stripe", "1,5 % + 0,25 €", "премиальные карты ЕЭЗ 2,8 % + 0,25 € · Великобритания 2,5 % + 0,25 € · вне ЕЭЗ 3,15 % + 0,25 € (+2 % при конвертации валюты) · SEPA Direct Debit 0,35 € · Klarna от 2,99 % + 0,35 € · chargeback 20 €", "нет"],
+           ["Mollie", "1,8 % + 0,25 €", "бизнес-карты 2,9 % + 0,25 € · вне ЕЭЗ 3,25 % + 0,25 € · SEPA Direct Debit 0,35 € · перевод 0,25 € · Klarna 2,99 % + 0,35 € · PayPal: комиссия PayPal + 0,10 €", "нет"],
+           ["PayPal", "–", "PayPal Checkout в Германии 2,99 % + 0,39 € · плательщики из Великобритании +1,29 %, из других стран вне ЕЭЗ +1,99 %", "нет"],
+           ["Adyen", "0,11 € + interchange++ + 0,60 %", "SEPA Direct Debit 0,11 € + 0,27 € · interchange передаётся как есть (в Европе примерно 0,3–0,4 %)", "минимальный счёт в зависимости от отрасли"],
+           ["Worldline", "индивидуально", "пример Швейцария (E-Payments): 1,7 % + 0,19 CHF; в Германии через Payone, по запросу", "по договору"],
+           ["LiqPay", "украинские карты 1,3 %", "иностранные карты 2 % · индивидуальный тариф по объёму", "нет"]],
+    "uk": [["Провайдер", "Картки (ЄЕЗ, приватні)", "Інші приклади", "Постійні витрати"],
+           ["Stripe", "1,5 % + 0,25 €", "преміальні картки ЄЕЗ 2,8 % + 0,25 € · Велика Британія 2,5 % + 0,25 € · поза ЄЕЗ 3,15 % + 0,25 € (+2 % при конвертації валюти) · SEPA Direct Debit 0,35 € · Klarna від 2,99 % + 0,35 € · chargeback 20 €", "немає"],
+           ["Mollie", "1,8 % + 0,25 €", "бізнес-картки 2,9 % + 0,25 € · поза ЄЕЗ 3,25 % + 0,25 € · SEPA Direct Debit 0,35 € · переказ 0,25 € · Klarna 2,99 % + 0,35 € · PayPal: комісія PayPal + 0,10 €", "немає"],
+           ["PayPal", "–", "PayPal Checkout у Німеччині 2,99 % + 0,39 € · платники з Великої Британії +1,29 %, з інших країн поза ЄЕЗ +1,99 %", "немає"],
+           ["Adyen", "0,11 € + interchange++ + 0,60 %", "SEPA Direct Debit 0,11 € + 0,27 € · interchange передається як є (у Європі приблизно 0,3–0,4 %)", "мінімальний рахунок залежно від галузі"],
+           ["Worldline", "індивідуально", "приклад Швейцарія (E-Payments): 1,7 % + 0,19 CHF; у Німеччині через Payone, за запитом", "за договором"],
+           ["LiqPay", "українські картки 1,3 %", "іноземні картки 2 % · індивідуальний тариф за обсягом", "немає"]],
+}
+
+FEES = {
+    "en": {"h": "Fees: examples",
+           "p": "Standard online prices from the providers' pricing pages as of December 2026, without VAT. With volume, all of them negotiate; Adyen and Worldline work with individual contracts anyway.",
+           "table": _FT["en"],
+           "calc_p": "What an invoice of €500 paid by an EEA consumer card costs:",
+           "calc": ["**Stripe**: 1.5 % + €0.25 = **€7.75**", "**Mollie**: 1.8 % + €0.25 = **€9.25**",
+                    "**PayPal**: 2.99 % + €0.39 = **€15.34**",
+                    "**Adyen**: €0.11 + 0.60 % + interchange ≈ €3.11 + €1.50–2.00 = **about €5**",
+                    "**The same €500 by SEPA Direct Debit** (Stripe or Mollie): **€0.35** – for B2B invoices often the cheapest way, but the payment is final only after a few days and can be returned."],
+           "note": "Prices change – check the provider's pricing page (links at the end) before deciding. The fee is not the only cost: payout schedule, chargebacks, currency conversion and the time for reconciliation count too."},
+    "de": {"h": "Gebühren: Beispiele",
+           "p": "Standardpreise online laut den Preisseiten der Anbieter, Stand Dezember 2026, ohne MwSt. Ab einem gewissen Volumen verhandeln alle; Adyen und Worldline arbeiten ohnehin mit individuellen Verträgen.",
+           "table": _FT["de"],
+           "calc_p": "Was eine Rechnung über 500 €, bezahlt mit einer EWR-Privatkundenkarte, kostet:",
+           "calc": ["**Stripe**: 1,5 % + 0,25 € = **7,75 €**", "**Mollie**: 1,8 % + 0,25 € = **9,25 €**",
+                    "**PayPal**: 2,99 % + 0,39 € = **15,34 €**",
+                    "**Adyen**: 0,11 € + 0,60 % + Interchange ≈ 3,11 € + 1,50–2,00 € = **etwa 5 €**",
+                    "**Dieselben 500 € per SEPA-Lastschrift** (Stripe oder Mollie): **0,35 €** – für B2B-Rechnungen oft der günstigste Weg, aber die Zahlung ist erst nach einigen Tagen sicher und kann zurückgegeben werden."],
+           "note": "Preise ändern sich – vor der Entscheidung die Preisseite des Anbieters prüfen (Links am Ende). Die Gebühr ist nicht der einzige Kostenfaktor: Auszahlungsrhythmus, Rückbuchungen, Währungsumrechnung und die Zeit für die Abstimmung zählen mit."},
+    "ru": {"h": "Комиссии: примеры",
+           "p": "Стандартные онлайн-тарифы со страниц цен провайдеров, на декабрь 2026 года, без НДС. При объёмах договариваются все; Adyen и Worldline и так работают по индивидуальным договорам.",
+           "table": _FT["ru"],
+           "calc_p": "Сколько стоит оплата счёта на 500 € картой частного лица из ЕЭЗ:",
+           "calc": ["**Stripe**: 1,5 % + 0,25 € = **7,75 €**", "**Mollie**: 1,8 % + 0,25 € = **9,25 €**",
+                    "**PayPal**: 2,99 % + 0,39 € = **15,34 €**",
+                    "**Adyen**: 0,11 € + 0,60 % + interchange ≈ 3,11 € + 1,50–2,00 € = **около 5 €**",
+                    "**Те же 500 € через SEPA Direct Debit** (Stripe или Mollie): **0,35 €** – для B2B-счетов часто самый дешёвый путь, но платёж окончательный только через несколько дней и может быть отозван.",
+                    "**LiqPay**: счёт на 20 000 грн украинской картой – 1,3 % = **260 грн**."],
+           "note": "Цены меняются – перед решением проверьте страницу тарифов провайдера (ссылки в конце). Комиссия – не единственная стоимость: график выплат, chargeback-и, конвертация валют и время на сверку тоже считаются."},
+    "uk": {"h": "Комісії: приклади",
+           "p": "Стандартні онлайн-тарифи зі сторінок цін провайдерів, станом на грудень 2026 року, без ПДВ. За обсягів домовляються всі; Adyen і Worldline і так працюють за індивідуальними договорами.",
+           "table": _FT["uk"],
+           "calc_p": "Скільки коштує оплата рахунку на 500 € карткою приватної особи з ЄЕЗ:",
+           "calc": ["**Stripe**: 1,5 % + 0,25 € = **7,75 €**", "**Mollie**: 1,8 % + 0,25 € = **9,25 €**",
+                    "**PayPal**: 2,99 % + 0,39 € = **15,34 €**",
+                    "**Adyen**: 0,11 € + 0,60 % + interchange ≈ 3,11 € + 1,50–2,00 € = **близько 5 €**",
+                    "**Ті самі 500 € через SEPA Direct Debit** (Stripe або Mollie): **0,35 €** – для B2B-рахунків часто найдешевший шлях, але платіж остаточний лише через кілька днів і може бути відкликаний.",
+                    "**LiqPay**: рахунок на 20 000 грн українською карткою – 1,3 % = **260 грн**."],
+           "note": "Ціни змінюються – перед рішенням перевірте сторінку тарифів провайдера (посилання в кінці). Комісія – не єдина вартість: графік виплат, chargeback-и, конвертація валют і час на звірку теж рахуються."},
+}
 
 PAYMENT_POST["t"]["en"] = _d(
     "Connecting a payment provider to Odoo: Stripe, Mollie, PayPal – test mode, webhooks, reconciliation",
@@ -152,7 +236,8 @@ PAYMENT_POST["t"]["en"] = _d(
      ["PayPal", "customers who want to pay with PayPal", "`payment_paypal`: redirect to PayPal"],
      ["Adyen, Worldline", "larger volumes, own contract with the acquirer", "`payment_adyen`, `payment_worldline`"],
      ["Wire transfer", "bank details and the reference on the payment page, no money flow through Odoo", "`payment_custom` – useful as the second option next to a card provider"],
-     ["Demo", "test the flow without any provider account", "`payment_demo` – never enable on a production database"]],
+     ["Demo", "test the flow without any provider account", "`payment_demo` – never enable on a production database"],
+     ["LiqPay", "Ukraine: cards, Apple Pay / Google Pay, Privat24", "no module in standard Odoo 17 – a module from the Apps store or an own one (see below)"]],
     ["**Invoice in the customer portal** – with an enabled provider the invoice gets a **Pay Now** button; the link in the invoice e-mail leads there.",
      "**Payment link** – on an invoice or sales order: *Action ‣ Generate a Payment Link* – a link with the amount (also a partial amount) to send by e-mail or messenger.",
      "**Quotation** – the customer signs the quote online and pays (fully or a prepayment), the order is confirmed automatically.",
@@ -188,7 +273,7 @@ PAYMENT_POST["t"]["en"] = _d(
      "**Your own module on the payment framework.** It is less code than it sounds: the provider record with credentials, the values for the redirect form, finding the transaction by its reference, mapping the provider statuses to Odoo states and a webhook controller. Everything else – the portal, payment links, the shop, post-processing, reconciliation – comes from Odoo.",
      "**The same rules as for the standard modules**: verify the signature before anything else, compare amount and currency with the transaction, accept duplicate and out-of-order notifications (a late *pending* must not overwrite *done*), log every notification and test everything in the provider's sandbox first."],
     "Connecting a payment provider to Odoo is an afternoon of configuration – and then a few things to check: the public URL, webhooks that actually arrive and are verified, the scheduled action, and a journal set-up that makes payouts and fees reconcilable. We set up payment providers for Odoo, write provider modules where none exists, and look for the reason when payments arrive at the provider but not in Odoo.",
-    "Links")
+    "Links", fees=FEES["en"])
 
 PAYMENT_POST["t"]["de"] = _d(
     "Zahlungsanbieter an Odoo anbinden: Stripe, Mollie, PayPal – Testmodus, Webhooks, Abstimmung",
@@ -203,7 +288,8 @@ PAYMENT_POST["t"]["de"] = _d(
      ["PayPal", "Kunden, die mit PayPal zahlen wollen", "`payment_paypal`: Weiterleitung zu PayPal"],
      ["Adyen, Worldline", "größere Volumen, eigener Vertrag mit dem Acquirer", "`payment_adyen`, `payment_worldline`"],
      ["Überweisung", "Bankverbindung und Verwendungszweck auf der Zahlungsseite, kein Geldfluss über Odoo", "`payment_custom` – sinnvoll als zweite Option neben einem Kartenanbieter"],
-     ["Demo", "Ablauf ohne Anbieterkonto testen", "`payment_demo` – nie in einer Produktivdatenbank aktivieren"]],
+     ["Demo", "Ablauf ohne Anbieterkonto testen", "`payment_demo` – nie in einer Produktivdatenbank aktivieren"],
+     ["LiqPay", "Ukraine: Karten, Apple Pay / Google Pay, Privat24", "kein Modul im Standard von Odoo 17 – Modul aus dem Apps-Store oder ein eigenes (siehe unten)"]],
     ["**Rechnung im Kundenportal** – mit aktivem Anbieter bekommt die Rechnung den Button **Jetzt bezahlen**; der Link in der Rechnungs-E-Mail führt dorthin.",
      "**Zahlungslink** – an Rechnung oder Auftrag: *Aktion ‣ Zahlungslink generieren* – ein Link mit Betrag (auch Teilbetrag) für E-Mail oder Messenger.",
      "**Angebot** – der Kunde unterschreibt online und bezahlt (ganz oder als Anzahlung), der Auftrag wird automatisch bestätigt.",
@@ -239,7 +325,7 @@ PAYMENT_POST["t"]["de"] = _d(
      "**Ein eigenes Modul auf dem Payment-Framework.** Das ist weniger Code, als es klingt: der Anbieter-Datensatz mit Zugangsdaten, die Werte für das Weiterleitungsformular, die Transaktion über die Referenz finden, die Status des Anbieters auf Odoo-Status abbilden und ein Webhook-Controller. Alles andere – Portal, Zahlungslinks, Shop, Nachbearbeitung, Ausgleich – kommt von Odoo.",
      "**Dieselben Regeln wie bei den Standardmodulen**: zuerst die Signatur prüfen, Betrag und Währung mit der Transaktion vergleichen, doppelte und vertauschte Benachrichtigungen aushalten (ein spätes *ausstehend* darf *erledigt* nicht überschreiben), jede Benachrichtigung loggen und alles zuerst in der Sandbox des Anbieters testen."],
     "Einen Zahlungsanbieter an Odoo anzubinden ist ein Nachmittag Konfiguration – und danach ein paar Dinge, die man prüfen muss: die öffentliche URL, Webhooks, die wirklich ankommen und geprüft werden, die geplante Aktion und Journale, mit denen Auszahlungen und Gebühren abstimmbar sind. Wir richten Zahlungsanbieter für Odoo ein, schreiben Anbietermodule, wo es keine gibt, und suchen die Ursache, wenn Zahlungen beim Anbieter ankommen, aber nicht in Odoo.",
-    "Links")
+    "Links", fees=FEES["de"])
 
 PAYMENT_POST["t"]["ru"] = _d(
     "Подключение платёжной системы к Odoo: Stripe, Mollie, PayPal – тестовый режим, webhook-и, сверка",
@@ -254,7 +340,8 @@ PAYMENT_POST["t"]["ru"] = _d(
      ["PayPal", "клиенты, которые хотят платить через PayPal", "`payment_paypal`: переход на PayPal"],
      ["Adyen, Worldline", "большие объёмы, свой договор с эквайером", "`payment_adyen`, `payment_worldline`"],
      ["Банковский перевод", "реквизиты и назначение платежа на странице оплаты, деньги через Odoo не идут", "`payment_custom` – полезен как второй вариант рядом с картами"],
-     ["Demo", "проверить процесс без аккаунта у провайдера", "`payment_demo` – никогда не включать в рабочей базе"]],
+     ["Demo", "проверить процесс без аккаунта у провайдера", "`payment_demo` – никогда не включать в рабочей базе"],
+     ["LiqPay", "Украина: карты, Apple Pay / Google Pay, Privat24", "модуля в стандартном Odoo 17 нет – модуль из Apps или свой (см. ниже)"]],
     ["**Счёт в клиентском портале** – при включённом провайдере у счёта появляется кнопка **Оплатить** (Pay Now); ссылка из письма со счётом ведёт туда.",
      "**Платёжная ссылка** – у счёта или заказа: *Действие ‣ Generate a Payment Link* – ссылка с суммой (можно частичной) для письма или мессенджера.",
      "**Коммерческое предложение** – клиент подписывает онлайн и платит (полностью или предоплату), заказ подтверждается сам.",
@@ -290,7 +377,7 @@ PAYMENT_POST["t"]["ru"] = _d(
      "**Свой модуль на платёжном фреймворке Odoo.** Кода меньше, чем кажется: запись провайдера с ключами, значения для формы редиректа, поиск транзакции по референсу, сопоставление статусов провайдера с состояниями Odoo и контроллер webhook-а. Всё остальное – портал, платёжные ссылки, магазин, постобработка, сверка – даёт Odoo.",
      "**Те же правила, что у стандартных модулей**: сначала проверить подпись, сравнить сумму и валюту с транзакцией, спокойно принимать повторные и пришедшие не по порядку уведомления (поздний *pending* не должен перезаписать *done*), логировать каждое уведомление и всё сначала проверить в песочнице провайдера."],
     "Подключить платёжного провайдера к Odoo – это полдня настройки, а потом несколько вещей, которые нужно проверить: публичный URL, webhook-и, которые действительно доходят и проверяются, плановое действие и журналы, с которыми выплаты и комиссии сходятся. Мы подключаем платёжные системы к Odoo, пишем модули провайдеров, где их нет, и ищем причину, когда оплата у провайдера есть, а в Odoo – нет.",
-    "Ссылки")
+    "Ссылки", fees=FEES["ru"])
 
 PAYMENT_POST["t"]["uk"] = _d(
     "Підключення платіжної системи до Odoo: Stripe, Mollie, PayPal – тестовий режим, webhook-и, звірка",
@@ -305,7 +392,8 @@ PAYMENT_POST["t"]["uk"] = _d(
      ["PayPal", "клієнти, які хочуть платити через PayPal", "`payment_paypal`: перехід на PayPal"],
      ["Adyen, Worldline", "великі обсяги, власний договір з еквайєром", "`payment_adyen`, `payment_worldline`"],
      ["Банківський переказ", "реквізити й призначення платежу на сторінці оплати, гроші через Odoo не йдуть", "`payment_custom` – корисний як другий варіант поруч із картками"],
-     ["Demo", "перевірити процес без акаунта в провайдера", "`payment_demo` – ніколи не вмикати в робочій базі"]],
+     ["Demo", "перевірити процес без акаунта в провайдера", "`payment_demo` – ніколи не вмикати в робочій базі"],
+     ["LiqPay", "Україна: картки, Apple Pay / Google Pay, Privat24", "модуля в стандартному Odoo 17 немає – модуль з Apps або власний (див. нижче)"]],
     ["**Рахунок у клієнтському порталі** – з увімкненим провайдером біля рахунку з'являється кнопка **Оплатити** (Pay Now); посилання з листа з рахунком веде туди.",
      "**Платіжне посилання** – біля рахунку чи замовлення: *Дія ‣ Generate a Payment Link* – посилання із сумою (можна частковою) для листа чи месенджера.",
      "**Комерційна пропозиція** – клієнт підписує онлайн і платить (повністю чи передоплату), замовлення підтверджується саме.",
@@ -341,4 +429,4 @@ PAYMENT_POST["t"]["uk"] = _d(
      "**Власний модуль на платіжному фреймворку Odoo.** Коду менше, ніж здається: запис провайдера з ключами, значення для форми редиректу, пошук транзакції за референсом, зіставлення статусів провайдера зі станами Odoo і контролер webhook-а. Усе інше – портал, платіжні посилання, магазин, постобробка, звірка – дає Odoo.",
      "**Ті самі правила, що й у стандартних модулів**: спершу перевірити підпис, порівняти суму й валюту з транзакцією, спокійно приймати повторні й не за порядком сповіщення (пізній *pending* не має перезаписати *done*), логувати кожне сповіщення і все спершу перевірити в пісочниці провайдера."],
     "Підключити платіжного провайдера до Odoo – це пів дня налаштування, а потім кілька речей, які треба перевірити: публічний URL, webhook-и, які справді доходять і перевіряються, планова дія і журнали, з якими виплати й комісії сходяться. Ми підключаємо платіжні системи до Odoo, пишемо модулі провайдерів, де їх немає, і шукаємо причину, коли оплата в провайдера є, а в Odoo – ні.",
-    "Посилання")
+    "Посилання", fees=FEES["uk"])
