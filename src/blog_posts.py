@@ -855,3 +855,6 @@ POSTS.append(_C45)
 from blog_post_payment import PAYMENT_POST as _C46  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
 POSTS.append(_C46)
 # Статья 46 (05.12.2026): подключение платёжной системы к Odoo 17 – провайдеры, тестовый режим, webhook-и, сверка, свой провайдер.
+from blog_post_xff import XFF_POST as _C47  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
+POSTS.append(_C47)
+# Статья 47 (05.12.2026): LiqPay err_request из Cloudflare Workers – X-Forwarded-For с IPv6 первым; исправление.

@@ -123,6 +123,7 @@ class LiqPayController(http.Controller):
         ("LiqPay – tariffs (Ukraine)", "https://www.liqpay.ua/tariffs"),
         ("LiqPay – API documentation, sandbox, test cards", "https://www.liqpay.ua/en/doc/api/testing"),
         ("Odoo 17 source: payment_stripe controller (webhook check)", "https://github.com/odoo/odoo/blob/17.0/addons/payment_stripe/controllers/main.py"),
+        ("Blog: LiqPay answers \"Bad request\" from Cloudflare Workers – X-Forwarded-For with IPv6", "@blog:liqpay-bad-request-cloudflare-workers-x-forwarded-for-ipv6"),
         ("Blog: How Odoo connects business processes (quote-to-cash)", "@blog:odoo-connect-business-processes-quote-to-cash-procure-to-pay-interfaces"),
         ("Blog: Odoo and DATEV step by step", "@blog:odoo-datev-export-step-by-step-community-enterprise"),
     ],
@@ -271,7 +272,8 @@ PAYMENT_POST["t"]["en"] = _d(
     "Not every provider has a module in Odoo – for example LiqPay, WayForPay or monobank in Ukraine, or a local bank's acquiring in Germany. Options:",
     ["**A module from the Odoo Apps store or OCA** – check the Odoo version, who maintains it and whether it verifies notifications.",
      "**Your own module on the payment framework.** It is less code than it sounds: the provider record with credentials, the values for the redirect form, finding the transaction by its reference, mapping the provider statuses to Odoo states and a webhook controller. Everything else – the portal, payment links, the shop, post-processing, reconciliation – comes from Odoo.",
-     "**The same rules as for the standard modules**: verify the signature before anything else, compare amount and currency with the transaction, accept duplicate and out-of-order notifications (a late *pending* must not overwrite *done*), log every notification and test everything in the provider's sandbox first."],
+     "**The same rules as for the standard modules**: verify the signature before anything else, compare amount and currency with the transaction, accept duplicate and out-of-order notifications (a late *pending* must not overwrite *done*), log every notification and test everything in the provider's sandbox first.",
+     "**Test server-to-server calls from the real runtime.** Platforms add headers you never wrote: from Cloudflare Workers every LiqPay status or refund call failed with \"Bad request\" because of an IPv6 address in X-Forwarded-For – [the case and the one-line fix](@blog:liqpay-bad-request-cloudflare-workers-x-forwarded-for-ipv6)."],
     "Connecting a payment provider to Odoo is an afternoon of configuration – and then a few things to check: the public URL, webhooks that actually arrive and are verified, the scheduled action, and a journal set-up that makes payouts and fees reconcilable. We set up payment providers for Odoo, write provider modules where none exists, and look for the reason when payments arrive at the provider but not in Odoo.",
     "Links", fees=FEES["en"])
 
@@ -323,7 +325,8 @@ PAYMENT_POST["t"]["de"] = _d(
     "Nicht jeder Anbieter hat ein Modul in Odoo – zum Beispiel LiqPay, WayForPay oder monobank in der Ukraine oder das Acquiring einer lokalen Bank. Möglichkeiten:",
     ["**Ein Modul aus dem Odoo-Apps-Store oder von der OCA** – Odoo-Version prüfen, wer es pflegt und ob es Benachrichtigungen verifiziert.",
      "**Ein eigenes Modul auf dem Payment-Framework.** Das ist weniger Code, als es klingt: der Anbieter-Datensatz mit Zugangsdaten, die Werte für das Weiterleitungsformular, die Transaktion über die Referenz finden, die Status des Anbieters auf Odoo-Status abbilden und ein Webhook-Controller. Alles andere – Portal, Zahlungslinks, Shop, Nachbearbeitung, Ausgleich – kommt von Odoo.",
-     "**Dieselben Regeln wie bei den Standardmodulen**: zuerst die Signatur prüfen, Betrag und Währung mit der Transaktion vergleichen, doppelte und vertauschte Benachrichtigungen aushalten (ein spätes *ausstehend* darf *erledigt* nicht überschreiben), jede Benachrichtigung loggen und alles zuerst in der Sandbox des Anbieters testen."],
+     "**Dieselben Regeln wie bei den Standardmodulen**: zuerst die Signatur prüfen, Betrag und Währung mit der Transaktion vergleichen, doppelte und vertauschte Benachrichtigungen aushalten (ein spätes *ausstehend* darf *erledigt* nicht überschreiben), jede Benachrichtigung loggen und alles zuerst in der Sandbox des Anbieters testen.",
+     "**Server-zu-Server-Aufrufe aus der echten Laufzeitumgebung testen.** Plattformen fügen Header hinzu, die man nie geschrieben hat: Aus Cloudflare Workers scheiterte jede Status- oder Erstattungsanfrage an LiqPay mit „Bad request“ – wegen einer IPv6-Adresse in X-Forwarded-For. [Der Fall und die Lösung in einer Zeile](@blog:liqpay-bad-request-cloudflare-workers-x-forwarded-for-ipv6)."],
     "Einen Zahlungsanbieter an Odoo anzubinden ist ein Nachmittag Konfiguration – und danach ein paar Dinge, die man prüfen muss: die öffentliche URL, Webhooks, die wirklich ankommen und geprüft werden, die geplante Aktion und Journale, mit denen Auszahlungen und Gebühren abstimmbar sind. Wir richten Zahlungsanbieter für Odoo ein, schreiben Anbietermodule, wo es keine gibt, und suchen die Ursache, wenn Zahlungen beim Anbieter ankommen, aber nicht in Odoo.",
     "Links", fees=FEES["de"])
 
@@ -375,7 +378,8 @@ PAYMENT_POST["t"]["ru"] = _d(
     "Не у каждого провайдера есть модуль в Odoo – например, LiqPay, WayForPay или monobank в Украине, эквайринг местного банка. Варианты:",
     ["**Модуль из магазина Odoo Apps или OCA** – проверьте версию Odoo, кто его поддерживает и проверяет ли он уведомления.",
      "**Свой модуль на платёжном фреймворке Odoo.** Кода меньше, чем кажется: запись провайдера с ключами, значения для формы редиректа, поиск транзакции по референсу, сопоставление статусов провайдера с состояниями Odoo и контроллер webhook-а. Всё остальное – портал, платёжные ссылки, магазин, постобработка, сверка – даёт Odoo.",
-     "**Те же правила, что у стандартных модулей**: сначала проверить подпись, сравнить сумму и валюту с транзакцией, спокойно принимать повторные и пришедшие не по порядку уведомления (поздний *pending* не должен перезаписать *done*), логировать каждое уведомление и всё сначала проверить в песочнице провайдера."],
+     "**Те же правила, что у стандартных модулей**: сначала проверить подпись, сравнить сумму и валюту с транзакцией, спокойно принимать повторные и пришедшие не по порядку уведомления (поздний *pending* не должен перезаписать *done*), логировать каждое уведомление и всё сначала проверить в песочнице провайдера.",
+     "**Проверяйте серверные запросы из реальной среды.** Платформы добавляют заголовки, которых вы не писали: из Cloudflare Workers любой запрос статуса или возврата в LiqPay падал с «Bad request» из-за IPv6-адреса в X-Forwarded-For. [Разбор случая и исправление в одну строку](@blog:liqpay-bad-request-cloudflare-workers-x-forwarded-for-ipv6)."],
     "Подключить платёжного провайдера к Odoo – это полдня настройки, а потом несколько вещей, которые нужно проверить: публичный URL, webhook-и, которые действительно доходят и проверяются, плановое действие и журналы, с которыми выплаты и комиссии сходятся. Мы подключаем платёжные системы к Odoo, пишем модули провайдеров, где их нет, и ищем причину, когда оплата у провайдера есть, а в Odoo – нет.",
     "Ссылки", fees=FEES["ru"])
 
@@ -427,6 +431,7 @@ PAYMENT_POST["t"]["uk"] = _d(
     "Не в кожного провайдера є модуль в Odoo – наприклад, LiqPay, WayForPay чи monobank в Україні, еквайринг місцевого банку. Варіанти:",
     ["**Модуль із магазину Odoo Apps або OCA** – перевірте версію Odoo, хто його підтримує і чи перевіряє він сповіщення.",
      "**Власний модуль на платіжному фреймворку Odoo.** Коду менше, ніж здається: запис провайдера з ключами, значення для форми редиректу, пошук транзакції за референсом, зіставлення статусів провайдера зі станами Odoo і контролер webhook-а. Усе інше – портал, платіжні посилання, магазин, постобробка, звірка – дає Odoo.",
-     "**Ті самі правила, що й у стандартних модулів**: спершу перевірити підпис, порівняти суму й валюту з транзакцією, спокійно приймати повторні й не за порядком сповіщення (пізній *pending* не має перезаписати *done*), логувати кожне сповіщення і все спершу перевірити в пісочниці провайдера."],
+     "**Ті самі правила, що й у стандартних модулів**: спершу перевірити підпис, порівняти суму й валюту з транзакцією, спокійно приймати повторні й не за порядком сповіщення (пізній *pending* не має перезаписати *done*), логувати кожне сповіщення і все спершу перевірити в пісочниці провайдера.",
+     "**Перевіряйте серверні запити з реального середовища.** Платформи додають заголовки, яких ви не писали: з Cloudflare Workers будь-який запит статусу чи повернення в LiqPay падав з «Bad request» через IPv6-адресу в X-Forwarded-For. [Розбір випадку й виправлення в один рядок](@blog:liqpay-bad-request-cloudflare-workers-x-forwarded-for-ipv6)."],
     "Підключити платіжного провайдера до Odoo – це пів дня налаштування, а потім кілька речей, які треба перевірити: публічний URL, webhook-и, які справді доходять і перевіряються, планова дія і журнали, з якими виплати й комісії сходяться. Ми підключаємо платіжні системи до Odoo, пишемо модулі провайдерів, де їх немає, і шукаємо причину, коли оплата в провайдера є, а в Odoo – ні.",
     "Посилання", fees=FEES["uk"])
