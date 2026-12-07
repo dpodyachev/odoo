@@ -858,3 +858,6 @@ POSTS.append(_C46)
 from blog_post_xff import XFF_POST as _C47  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
 POSTS.append(_C47)
 # Статья 47 (05.12.2026): LiqPay err_request из Cloudflare Workers – X-Forwarded-For с IPv6 первым; исправление.
+from blog_post_oldodoo import OLDODOO_POST as _C48  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
+POSTS.append(_C48)
+# Статья 48 (07.12.2026): безопасность старых проектов Odoo 14 – уязвимости библиотек, EOL, что делать, проверка -u all на копии.
