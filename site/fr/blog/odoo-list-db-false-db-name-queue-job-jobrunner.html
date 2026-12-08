@@ -71,8 +71,10 @@ def get_db_names(self):
     else:
         db_names = odoo.service.db.exp_list(True)    # OLD versions  -&gt; AccessDenied with list_db = False
         # db_names = odoo.service.db.list_dbs(True)  # current OCA 14.0–18.0 -&gt; force=True, works</code></pre></figure><ul><li><code>exp_list()</code> est la méthode RPC publique de la liste des bases. Avec <code>list_db = False</code>, elle refuse tout le monde – y compris le job runner dans le serveur.</li><li><code>list_dbs(force=True)</code> est la fonction interne : <code>force=True</code> ignore <code>list_db</code>. Les branches OCA actuelles 14.0–18.0 de <code>queue_job</code> appellent justement celle-ci ; avec un <code>queue_job</code> à jour, le problème n&#x27;apparaît donc pas. L&#x27;installation de notre cas avait une copie plus ancienne du module.</li><li>Si <code>db_name</code> est défini, le job runner ne demande rien – il prend les noms dans la configuration.</li></ul><h2>La correction</h2><figure class="code"><figcaption>odoo.conf · the fix</figcaption><pre><code>[options]
-list_db = False          ; database manager and /web/database/list closed
-db_name = prod           ; the job runner knows the database without asking for the list
+; database manager and /web/database/list closed
+list_db = False
+; the job runner knows the database without asking for the list
+db_name = prod
 
 ; several databases: comma separated, NO spaces (queue_job splits on &quot;,&quot; without strip)
 ; db_name = prod,stage_copy

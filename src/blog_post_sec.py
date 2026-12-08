@@ -47,10 +47,14 @@ location = /web/login {
     Require all denied
 </Location>"""),
         "odoo_conf": ("odoo.conf", """[options]
-list_db = False                ; database manager off: create/drop/backup/restore are refused
-dbfilter = ^mydb$              ; exactly one database (or ^%d$ = database named like the subdomain)
-admin_passwd = <long random>   ; master password - Odoo stores it hashed after the first save
-proxy_mode = True              ; real client IPs in logs (needed for limits and fail2ban)"""),
+; database manager off: create/drop/backup/restore are refused
+list_db = False
+; exactly one database (or ^%d$ = database named like the subdomain)
+dbfilter = ^mydb$
+; master password - set it via the database manager, Odoo then stores it as a $pbkdf2-sha512$ hash
+admin_passwd = <long random>
+; real client IPs in logs (needed for limits and fail2ban)
+proxy_mode = True"""),
         "check": ("bash", """curl -s -o /dev/null -w "%{http_code}\\n" https://odoo.example.com/web/database/manager   # 401/403 from outside
 curl -s -o /dev/null -w "%{http_code}\\n" https://odoo.example.com/web/database/selector  # 401/403
 curl -s -o /dev/null -w "%{http_code}\\n" https://odoo.example.com/website/info           # 404

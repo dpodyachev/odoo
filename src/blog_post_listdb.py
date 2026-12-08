@@ -42,8 +42,10 @@ def get_db_names(self):
         db_names = odoo.service.db.exp_list(True)    # OLD versions  -> AccessDenied with list_db = False
         # db_names = odoo.service.db.list_dbs(True)  # current OCA 14.0–18.0 -> force=True, works"""),
         "conf": ("odoo.conf · the fix", """[options]
-list_db = False          ; database manager and /web/database/list closed
-db_name = prod           ; the job runner knows the database without asking for the list
+; database manager and /web/database/list closed
+list_db = False
+; the job runner knows the database without asking for the list
+db_name = prod
 
 ; several databases: comma separated, NO spaces (queue_job splits on "," without strip)
 ; db_name = prod,stage_copy

@@ -40,8 +40,10 @@
 </div>
 </header>
 <main class="sec blog"><article class="wrap narrow post"><p class="post-back"><a href="/de/blog/">← Alle Artikel</a></p><p class="post-meta">15.11.2026 · 4 Min. Lesezeit · <span class="post-tag">Odoo 19</span><span class="post-tag">Odoo 18</span><span class="post-tag">PostgreSQL</span><span class="post-tag">Replica</span><span class="post-tag">Performance</span></p><h1>Odoo 19 mit PostgreSQL-Read-Replica: schreiben auf dem Primary, lesen von der Replica – und warum es langsamer werden kann</h1><p class="intro">Seit Odoo 18 schicken zwei Zeilen in der odoo.conf lesende Anfragen an eine Replica. Wie Odoo pro Anfrage entscheidet (aus dem Quellcode), warum meine Tests langsamer waren, wie man misst und wann es sich lohnt.</p><p>Seit <b>Odoo 18</b> (verfeinert in <b>19</b>) kann Odoo die Last aufteilen: Schreibzugriffe gehen an den PostgreSQL-<b>Primary</b>, rein lesende Anfragen an eine <b>Read-Replica</b>. Das sind zwei Zeilen in der <code>odoo.conf</code>. In meinen Versuchen wurde Odoo damit <b>langsamer</b> statt schneller – also habe ich im Quellcode nachgesehen, warum.</p><p class="post-note">Kurzfassung: Jede Anfrage beginnt auf der Replica; alles, was schreibt (Speichern, Buttons, Onchange), wechselt danach zum Primary. Mit Netzwerklatenz zur Replica zahlt jeder Klick doppelt. Eine Replica hilft nur bei leselastiger Last und wenn sie im selben LAN steht (&lt; 1 ms).</p><h2>Einschalten</h2><figure class="code"><figcaption>etc/odoo.conf · Odoo 18 / 19</figcaption><pre><code>[options]
-db_host = 10.0.0.10            ; primary – all writes
-db_replica_host = 10.0.0.11    ; hot standby – read-only requests
+; primary – all writes
+db_host = 10.0.0.10
+; hot standby – read-only requests
+db_replica_host = 10.0.0.11
 db_replica_port = 5432
 ; user, password and database name are the same as on the primary
 

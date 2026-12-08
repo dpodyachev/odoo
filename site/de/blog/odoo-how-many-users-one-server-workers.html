@@ -60,8 +60,10 @@ SELECT count(*) FILTER (WHERE state = &#x27;active&#x27;) AS active, count(*) AS
   FROM pg_stat_activity WHERE datname = current_database();</code></pre></figure><h2>Was ein Server tragen kann</h2><div class="tablewrap"><table class="post-table"><thead><tr><th>Server (nur Odoo)</th><th>Worker (max.)</th><th>Gleichzeitige Anwender</th><th>Anwender insgesamt (typisch)</th></tr></thead><tbody><tr><td>4 Kerne, 8 GB</td><td>9</td><td>~50</td><td>~250–500</td></tr><tr><td>8 Kerne, 16 GB</td><td>17</td><td>~100</td><td>~500–1 000</td></tr><tr><td>16 Kerne, 32 GB</td><td>33</td><td>~200</td><td>~1 000–2 000</td></tr><tr><td>32 Kerne, 64 GB</td><td>65</td><td>~390</td><td>~2 000–4 000</td></tr><tr><td>64 Kerne, 128 GB</td><td>129</td><td>~770</td><td>~4 000–8 000</td></tr><tr><td>192 Kerne (größte Maschinen)</td><td>385</td><td>~2 300 theoretisch</td><td>in der Praxis begrenzt vorher PostgreSQL</td></tr></tbody></table></div><p>Läuft PostgreSQL auf derselben Maschine, gehen etwa ein Viertel der Kerne und bis zur Hälfte des RAM für Odoo ab. Unser Rechner berücksichtigt das automatisch.</p><figure class="code"><figcaption>etc/odoo.conf · 16 cores, 32 GB, PostgreSQL on its own server</figcaption><pre><code>[options]
 workers = 33
 max_cron_threads = 2
-limit_memory_soft = 2147483648      ; 2 GB – worker is recycled after the request
-limit_memory_hard = 2684354560      ; 2.5 GB – worker is killed immediately
+; 2 GB – worker is recycled after the request
+limit_memory_soft = 2147483648
+; 2.5 GB – worker is killed immediately
+limit_memory_hard = 2684354560
 limit_time_cpu = 600
 limit_time_real = 1200
 db_maxconn = 16

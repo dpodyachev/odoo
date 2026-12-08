@@ -861,3 +861,6 @@ POSTS.append(_C47)
 from blog_post_oldodoo import OLDODOO_POST as _C48  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
 POSTS.append(_C48)
 # Статья 48 (07.12.2026): безопасность старых проектов Odoo 14 – уязвимости библиотек, EOL, что делать, проверка -u all на копии.
+from blog_post_passwd import PASSWD_POST as _C49  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
+POSTS.append(_C49)
+# Статья 49 (08.12.2026): пароли в odoo.conf – admin_passwd хешем pbkdf2, OCA auth_admin_passkey (sha512), генерация, сброс через psql.

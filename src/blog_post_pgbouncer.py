@@ -14,19 +14,25 @@ postgres = host=127.0.0.1 port=5432 pool_mode=session pool_size=10
 *        = host=127.0.0.1 port=5432
 
 [pgbouncer]
-listen_addr = 0.0.0.0              ; or the private IP only
+; or the private IP only
+listen_addr = 0.0.0.0
 listen_port = 6432
 auth_type = scram-sha-256
 auth_file = /etc/pgbouncer/userlist.txt
-pool_mode = transaction            ; default for entries without pool_mode
-max_client_conn = 2000             ; Odoo side: cheap, can be high
-default_pool_size = 40             ; real PostgreSQL connections per database+user
+; default for entries without pool_mode
+pool_mode = transaction
+; Odoo side: cheap, can be high
+max_client_conn = 2000
+; real PostgreSQL connections per database+user
+default_pool_size = 40
 min_pool_size = 5
 reserve_pool_size = 10
 reserve_pool_timeout = 3
-max_db_connections = 150           ; hard cap per database towards PostgreSQL
+; hard cap per database towards PostgreSQL
+max_db_connections = 150
 server_idle_timeout = 600
-query_wait_timeout = 120           ; client waits max. 2 min for a free server connection
+; client waits max. 2 min for a free server connection
+query_wait_timeout = 120
 admin_users = pgbouncer_admin
 stats_users = pgbouncer_admin
 logfile = /var/log/postgresql/pgbouncer.log"""),
@@ -40,14 +46,18 @@ sudo systemctl restart pgbouncer
 
 # alternative without a file: auth_user + auth_query (PgBouncer asks PostgreSQL for the hash)"""),
         "odoo": ("etc/odoo.conf", """[options]
-db_host = 10.0.0.10        ; host of PgBouncer (often the DB server itself)
-db_port = 6432             ; PgBouncer instead of 5432
-db_maxconn = 16            ; per Odoo process – client connections to PgBouncer are cheap
+; host of PgBouncer (often the DB server itself)
+db_host = 10.0.0.10
+; PgBouncer instead of 5432
+db_port = 6432
+; per Odoo process – client connections to PgBouncer are cheap
+db_maxconn = 16
 
 [queue_job]
 ; the job runner uses LISTEN queue_job and a session advisory lock -> NOT via transaction pooling
 jobrunner_db_host = 10.0.0.10
-jobrunner_db_port = 5432   ; directly to PostgreSQL (or a PgBouncer entry with pool_mode=session)"""),
+; directly to PostgreSQL (or a PgBouncer entry with pool_mode=session)
+jobrunner_db_port = 5432"""),
         "show": ("psql · look into PgBouncer", """psql -h 10.0.0.10 -p 6432 -U pgbouncer_admin pgbouncer
 
 SHOW POOLS;     -- per database/user: cl_active, cl_waiting, sv_active, sv_idle, maxwait

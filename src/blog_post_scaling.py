@@ -15,8 +15,10 @@ example: 16 cores  ->  33 workers  ->  ~200 concurrent users  ->  ~11 GB RAM for
         "conf": ("etc/odoo.conf · 16 cores, 32 GB, PostgreSQL on its own server", """[options]
 workers = 33
 max_cron_threads = 2
-limit_memory_soft = 2147483648      ; 2 GB – worker is recycled after the request
-limit_memory_hard = 2684354560      ; 2.5 GB – worker is killed immediately
+; 2 GB – worker is recycled after the request
+limit_memory_soft = 2147483648
+; 2.5 GB – worker is killed immediately
+limit_memory_hard = 2684354560
 limit_time_cpu = 600
 limit_time_real = 1200
 db_maxconn = 16

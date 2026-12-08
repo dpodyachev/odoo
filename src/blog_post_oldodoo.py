@@ -43,8 +43,10 @@ EOF
       - "127.0.0.1:8072:8072"
 
 # odoo.conf
-list_db = False                 # database manager off (create/drop/backup/restore)
-dbfilter = ^erp$                # one database per instance
+# database manager off (create/drop/backup/restore)
+list_db = False
+# one database per instance
+dbfilter = ^erp$
 proxy_mode = True
 # admin_passwd: set a long one via the database manager once - Odoo stores it as $pbkdf2-sha512$...
 

@@ -40,8 +40,10 @@
 </div>
 </header>
 <main class="sec blog"><article class="wrap narrow post"><p class="post-back"><a href="/el/blog/">← Όλα τα άρθρα</a></p><p class="post-meta">15.11.2026 · 4 λεπτά ανάγνωσης · <span class="post-tag">Odoo 19</span><span class="post-tag">Odoo 18</span><span class="post-tag">PostgreSQL</span><span class="post-tag">Replica</span><span class="post-tag">Performance</span></p><h1>Odoo 19 με PostgreSQL read replica: εγγραφή στον primary, ανάγνωση από το replica – και γιατί μπορεί να γίνει πιο αργό</h1><p class="intro">Από το Odoo 18, δύο γραμμές στο odoo.conf στέλνουν τα αιτήματα μόνο-ανάγνωσης σε replica. Πώς αποφασίζει το Odoo ανά αίτημα (από τον κώδικα), γιατί οι δοκιμές μου ήταν πιο αργές, πώς να μετρήσετε και πότε αξίζει.</p><p>Από το <b>Odoo 18</b> (βελτιωμένο στο <b>19</b>) το Odoo μπορεί να μοιράσει το φορτίο: οι εγγραφές πηγαίνουν στον <b>primary</b> της PostgreSQL, τα αιτήματα μόνο-ανάγνωσης σε ένα <b>read replica</b>. Δύο γραμμές στο <code>odoo.conf</code>. Στα πειράματά μου το Odoo έγινε <b>πιο αργό</b> αντί για πιο γρήγορο – γι&#x27; αυτό διάβασα τον κώδικα για να καταλάβω γιατί.</p><p class="post-note">Συνοπτικά: κάθε αίτημα ξεκινά στο replica· ό,τι γράφει (αποθήκευση, κουμπιά, onchange) μετά μεταφέρεται στον primary. Με καθυστέρηση δικτύου προς το replica κάθε κλικ πληρώνει διπλά. Το replica βοηθά μόνο σε φορτίο κυρίως ανάγνωσης και όταν βρίσκεται στο ίδιο LAN (&lt; 1 ms).</p><h2>Ενεργοποίηση</h2><figure class="code"><figcaption>etc/odoo.conf · Odoo 18 / 19</figcaption><pre><code>[options]
-db_host = 10.0.0.10            ; primary – all writes
-db_replica_host = 10.0.0.11    ; hot standby – read-only requests
+; primary – all writes
+db_host = 10.0.0.10
+; hot standby – read-only requests
+db_replica_host = 10.0.0.11
 db_replica_port = 5432
 ; user, password and database name are the same as on the primary
 

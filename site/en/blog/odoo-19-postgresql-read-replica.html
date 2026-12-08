@@ -40,8 +40,10 @@
 </div>
 </header>
 <main class="sec blog"><article class="wrap narrow post"><p class="post-back"><a href="/en/blog/">← All articles</a></p><p class="post-meta">2026-11-15 · 4 min read · <span class="post-tag">Odoo 19</span><span class="post-tag">Odoo 18</span><span class="post-tag">PostgreSQL</span><span class="post-tag">Replica</span><span class="post-tag">Performance</span></p><h1>Odoo 19 with a PostgreSQL read replica: write to the primary, read from the replica – and why it can get slower</h1><p class="intro">Since Odoo 18, two lines in odoo.conf send read-only requests to a replica. How Odoo decides per request (from the source), why my tests were slower, how to measure it and when it pays off.</p><p>Since <b>Odoo 18</b> (and refined in <b>19</b>) Odoo can split the load: writes go to the PostgreSQL <b>primary</b>, read-only requests to a <b>read replica</b>. It is two lines in <code>odoo.conf</code>. In my experiments Odoo became <b>slower</b>, not faster – so I read the source to understand why.</p><p class="post-note">Short version: every request starts on the replica; everything that writes (save, buttons, onchange) then switches to the primary. With network latency to the replica each click pays twice. A replica helps only for read-heavy load with the replica in the same LAN (&lt; 1 ms).</p><h2>Enabling it</h2><figure class="code"><figcaption>etc/odoo.conf · Odoo 18 / 19</figcaption><pre><code>[options]
-db_host = 10.0.0.10            ; primary – all writes
-db_replica_host = 10.0.0.11    ; hot standby – read-only requests
+; primary – all writes
+db_host = 10.0.0.10
+; hot standby – read-only requests
+db_replica_host = 10.0.0.11
 db_replica_port = 5432
 ; user, password and database name are the same as on the primary
 

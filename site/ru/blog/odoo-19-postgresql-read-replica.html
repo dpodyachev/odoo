@@ -40,8 +40,10 @@
 </div>
 </header>
 <main class="sec blog"><article class="wrap narrow post"><p class="post-back"><a href="/ru/blog/">← Все статьи</a></p><p class="post-meta">15.11.2026 · 4 мин чтения · <span class="post-tag">Odoo 19</span><span class="post-tag">Odoo 18</span><span class="post-tag">PostgreSQL</span><span class="post-tag">Replica</span><span class="post-tag">Performance</span></p><h1>Odoo 19 с read-репликой PostgreSQL: писать на мастер, читать с реплики — и почему может стать медленнее</h1><p class="intro">Начиная с Odoo 18 две строки в odoo.conf отправляют запросы только на чтение на реплику. Как Odoo решает для каждого запроса (по исходному коду), почему мои тесты были медленнее, как измерить и когда это имеет смысл.</p><p>Начиная с <b>Odoo 18</b> (и доработано в <b>19</b>) Odoo умеет делить нагрузку: записи идут на <b>мастер</b> PostgreSQL, запросы только на чтение — на <b>реплику</b>. Это две строки в <code>odoo.conf</code>. В моих экспериментах Odoo стал <b>медленнее</b>, а не быстрее, так что я посмотрел в исходный код, почему.</p><p class="post-note">Коротко: каждый запрос начинается на реплике, а всё, что пишет (сохранить, кнопки, onchange), потом переключается на мастер. Если до реплики есть сетевая задержка, каждый клик платит дважды. Реплика помогает только при нагрузке преимущественно на чтение и когда она в той же локальной сети (&lt; 1 мс).</p><h2>Как включить</h2><figure class="code"><figcaption>etc/odoo.conf · Odoo 18 / 19</figcaption><pre><code>[options]
-db_host = 10.0.0.10            ; primary – all writes
-db_replica_host = 10.0.0.11    ; hot standby – read-only requests
+; primary – all writes
+db_host = 10.0.0.10
+; hot standby – read-only requests
+db_replica_host = 10.0.0.11
 db_replica_port = 5432
 ; user, password and database name are the same as on the primary
 

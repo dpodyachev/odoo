@@ -6,8 +6,10 @@ REPLICA = {
     "tags": ["Odoo 19", "Odoo 18", "PostgreSQL", "Replica", "Performance"],
     "code": {
         "conf": ("etc/odoo.conf · Odoo 18 / 19", """[options]
-db_host = 10.0.0.10            ; primary – all writes
-db_replica_host = 10.0.0.11    ; hot standby – read-only requests
+; primary – all writes
+db_host = 10.0.0.10
+; hot standby – read-only requests
+db_replica_host = 10.0.0.11
 db_replica_port = 5432
 ; user, password and database name are the same as on the primary
 

@@ -40,8 +40,10 @@
 </div>
 </header>
 <main class="sec blog"><article class="wrap narrow post"><p class="post-back"><a href="/fr/blog/">← Tous les articles</a></p><p class="post-meta">15.11.2026 · 4 min de lecture · <span class="post-tag">Odoo 19</span><span class="post-tag">Odoo 18</span><span class="post-tag">PostgreSQL</span><span class="post-tag">Replica</span><span class="post-tag">Performance</span></p><h1>Odoo 19 avec une réplique PostgreSQL en lecture : écrire sur le primaire, lire sur la réplique – et pourquoi cela peut ralentir</h1><p class="intro">Depuis Odoo 18, deux lignes dans odoo.conf envoient les requêtes en lecture seule vers une réplique. Comment Odoo décide pour chaque requête (d&#x27;après le code source), pourquoi mes tests étaient plus lents, comment mesurer et quand cela vaut la peine.</p><p>Depuis <b>Odoo 18</b> (affiné en <b>19</b>), Odoo peut répartir la charge : les écritures vont au <b>primaire</b> PostgreSQL, les requêtes en lecture seule à une <b>réplique</b>. Deux lignes dans <code>odoo.conf</code>. Dans mes essais, Odoo est devenu <b>plus lent</b> et non plus rapide – j&#x27;ai donc lu le code source pour comprendre pourquoi.</p><p class="post-note">En bref : chaque requête commence sur la réplique ; tout ce qui écrit (enregistrer, boutons, onchange) bascule ensuite vers le primaire. Avec de la latence réseau vers la réplique, chaque clic paie deux fois. Une réplique n&#x27;aide que pour une charge majoritairement en lecture, avec la réplique dans le même LAN (&lt; 1 ms).</p><h2>Activation</h2><figure class="code"><figcaption>etc/odoo.conf · Odoo 18 / 19</figcaption><pre><code>[options]
-db_host = 10.0.0.10            ; primary – all writes
-db_replica_host = 10.0.0.11    ; hot standby – read-only requests
+; primary – all writes
+db_host = 10.0.0.10
+; hot standby – read-only requests
+db_replica_host = 10.0.0.11
 db_replica_port = 5432
 ; user, password and database name are the same as on the primary
 
