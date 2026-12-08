@@ -867,3 +867,6 @@ POSTS.append(_C49)
 from blog_post_winpe import WINPE_POST as _C50  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
 POSTS.append(_C50)
 # Статья 50 (08.12.2026): альтернативная загрузка Windows – WinPE из .wim (ramdisk) через bcdedit, консоль Shift+F10.
+from blog_post_podman import PODMAN_POST as _C51  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
+POSTS.append(_C51)
+# Статья 51 (08.12.2026): docker compose vs podman rootless – изоляция пользователей, образы заново, :z/:Z/:U, subuid, папки не синхронизируются, автозапуск.
