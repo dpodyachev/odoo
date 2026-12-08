@@ -864,3 +864,6 @@ POSTS.append(_C48)
 from blog_post_passwd import PASSWD_POST as _C49  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
 POSTS.append(_C49)
 # Статья 49 (08.12.2026): пароли в odoo.conf – admin_passwd хешем pbkdf2, OCA auth_admin_passkey (sha512), генерация, сброс через psql.
+from blog_post_winpe import WINPE_POST as _C50  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
+POSTS.append(_C50)
+# Статья 50 (08.12.2026): альтернативная загрузка Windows – WinPE из .wim (ramdisk) через bcdedit, консоль Shift+F10.
