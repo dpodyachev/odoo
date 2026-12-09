@@ -870,3 +870,6 @@ POSTS.append(_C50)
 from blog_post_podman import PODMAN_POST as _C51  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
 POSTS.append(_C51)
 # Статья 51 (08.12.2026): docker compose vs podman rootless – изоляция пользователей, образы заново, :z/:Z/:U, subuid, папки не синхронизируются, автозапуск.
+from blog_post_lifx import LIFX_POST as _C52  # noqa: E402  (en, de, ru, uk; fr/el – английская версия)
+POSTS.append(_C52)
+# Статья 52 (09.12.2026): лампа LIFX Original 2012 – TLS 1.0 и OpenSSL 3, протокол v1, свой контроллер, мёртвый брокер.
