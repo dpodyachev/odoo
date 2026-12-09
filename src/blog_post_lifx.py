@@ -44,14 +44,14 @@ flags u8 | sequence u8 | reserved u64 | type u16 | reserved u16
 SetAccessPoint (type 305), payload 98 bytes:
   interface u8 (2 = station) | ssid 32s | password 64s | security u8 (5 = WPA2 AES PSK)
   -> 134-byte packet, starts with 86 00 00 34 ... 31 01 00 00 02"""),
-        "lamp": ("lamp.py · a controller for firmware 1.x", r"""lamp.py scan                     # find the bulb, cache IP/MAC/site in ~/.config/lifx-lamp.json
-lamp.py info                     # version, firmware, power, colour
-lamp.py on | off                 # SetPower (21), then GetPower (20) to confirm
-lamp.py bri 40                   # brightness in %
-lamp.py temp 2700 60             # colour temperature K [+ brightness %]
-lamp.py color 210 80 50          # hue deg, saturation %, brightness %   LightSetColor (102)
-lamp.py off --fade               # smooth transition
-lamp.py info --debug             # raw packets
+        "lamp": ("lifx-lamp.py · a controller for firmware 1.x", r"""lifx-lamp.py scan                     # find the bulb, cache IP/MAC/site in ~/.config/lifx-lamp.json
+lifx-lamp.py info                     # version, firmware, power, colour
+lifx-lamp.py on | off                 # SetPower (21), then GetPower (20) to confirm
+lifx-lamp.py bri 40                   # brightness in %
+lifx-lamp.py temp 2700 60             # colour temperature K [+ brightness %]
+lifx-lamp.py color 210 80 50          # hue deg, saturation %, brightness %   LightSetColor (102)
+lifx-lamp.py off --fade               # smooth transition
+lifx-lamp.py info --debug             # raw packets
 # the cache rewrites itself when the router hands out a new address"""),
         "dns": ("bash · why the app does not see the bulb", r"""getent hosts bulb.broker.lifx.co cloud.lifx.com
 64:ff9b::23b8:ac80  v3.lifx.com cloud.lifx.com
@@ -60,6 +60,7 @@ lamp.py info --debug             # raw packets
 # and this is the broker through which the old firmware registers in the cloud"""),
     },
     "links": [
+        ("Python examples for this bulb on GitHub: LIFX_bulb (lifx-lamp.py, onboarding script, logs)", "https://github.com/DmitryPodyachev/LIFX_bulb"),
         ("LIFX LAN protocol: packet contents (header)", "https://lan.developer.lifx.com/docs/packet-contents"),
         ("LIFX LAN protocol: changing a device", "https://lan.developer.lifx.com/docs/changing-a-device"),
         ("lifxlan – Python library for the LIFX LAN protocol", "https://github.com/mclarkk/lifxlan"),
@@ -125,7 +126,7 @@ LIFX_POST["t"]["en"] = _d(
      "takes the \"site\" from the bulb's reply (`LIFXV2`) and writes it into bytes 16–21 of the header;",
      "uses only the old messages: SetPower (21), GetPower (20), LightGet (101), LightSetColor (102), GetVersion (32), GetHostFirmware (14);",
      "after every command reads the state back to confirm it.",
-     "Later added: automatic discovery with a cache of IP/MAC/site – normal commands take the IP from the cache and update it when the router assigns a new address. Changing the Wi-Fi from the running network did not work on firmware 1.5 over UDP; that needs a reset and onboarding again."],
+     "Later added: automatic discovery with a cache of IP/MAC/site – normal commands take the IP from the cache and update it when the router assigns a new address. Changing the Wi-Fi from the running network did not work on firmware 1.5 over UDP; that needs a reset and onboarding again. The code is on GitHub: [LIFX_bulb](https://github.com/DmitryPodyachev/LIFX_bulb)."],
     "After a reset and onboarding to the home router the bulb was reachable – ping, local control – but the LIFX app did not show it, neither on Android nor on Ubuntu. DNS explained it:",
     ["Today's app finds devices through the cloud and the account. The broker through which this firmware registers in the cloud is switched off.",
      "So no matter how the network is configured, the app stays empty although the bulb is reachable in the LAN.",
@@ -182,7 +183,7 @@ LIFX_POST["t"]["de"] = _d(
      "übernimmt die „site“ aus der Antwort der Lampe (`LIFXV2`) und schreibt sie in die Bytes 16–21 des Headers;",
      "verwendet nur die alten Nachrichten: SetPower (21), GetPower (20), LightGet (101), LightSetColor (102), GetVersion (32), GetHostFirmware (14);",
      "liest nach jedem Befehl den Zustand zur Bestätigung zurück.",
-     "Später ergänzt: automatische Suche mit einem Cache für IP/MAC/site – normale Befehle nehmen die IP aus dem Cache und aktualisieren ihn, wenn der Router eine neue Adresse vergibt. Das WLAN aus dem laufenden Netz zu wechseln, funktionierte auf Firmware 1.5 per UDP nicht; dafür braucht es einen Reset und erneutes Onboarding."],
+     "Später ergänzt: automatische Suche mit einem Cache für IP/MAC/site – normale Befehle nehmen die IP aus dem Cache und aktualisieren ihn, wenn der Router eine neue Adresse vergibt. Das WLAN aus dem laufenden Netz zu wechseln, funktionierte auf Firmware 1.5 per UDP nicht; dafür braucht es einen Reset und erneutes Onboarding. Der Code liegt auf GitHub: [LIFX_bulb](https://github.com/DmitryPodyachev/LIFX_bulb)."],
     "Nach einem Reset und dem Onboarding am Heimrouter war die Lampe erreichbar – Ping, lokale Steuerung –, aber die LIFX-App zeigte sie nicht, weder unter Android noch unter Ubuntu. DNS erklärte es:",
     ["Die heutige App findet Geräte über die Cloud und das Konto. Der Broker, über den sich diese Firmware in der Cloud anmeldet, ist abgeschaltet.",
      "Egal wie das Netz eingestellt ist – die App bleibt leer, obwohl die Lampe im LAN erreichbar ist.",
@@ -239,7 +240,7 @@ LIFX_POST["t"]["ru"] = _d(
      "берёт «site» из ответа лампы (`LIFXV2`) и подставляет в байты 16–21 заголовка;",
      "использует только старые сообщения: SetPower (21), GetPower (20), LightGet (101), LightSetColor (102), GetVersion (32), GetHostFirmware (14);",
      "после каждой команды читает состояние для подтверждения.",
-     "Позже добавлены автопоиск и кэш IP/MAC/site – обычные команды берут IP из кэша и сами его обновляют, когда роутер выдаёт новый адрес. Сменить Wi-Fi из рабочей сети на прошивке 1.5 по UDP не удалось – для этого нужен сброс и повторная настройка."],
+     "Позже добавлены автопоиск и кэш IP/MAC/site – обычные команды берут IP из кэша и сами его обновляют, когда роутер выдаёт новый адрес. Сменить Wi-Fi из рабочей сети на прошивке 1.5 по UDP не удалось – для этого нужен сброс и повторная настройка. Код выложен на GitHub: [LIFX_bulb](https://github.com/DmitryPodyachev/LIFX_bulb)."],
     "После сброса и настройки на домашний роутер лампа доступна – ping, локальное управление, – но приложение LIFX её не видит ни на Android, ни на Ubuntu. Объяснил DNS:",
     ["Современное приложение ищет устройства через облако и аккаунт. Брокер, через который эта прошивка регистрируется в облаке, выключен.",
      "Поэтому как ни настраивай сеть – в приложении пусто, хотя в локальной сети лампа доступна.",
@@ -296,7 +297,7 @@ LIFX_POST["t"]["uk"] = _d(
      "бере «site» з відповіді лампи (`LIFXV2`) і підставляє в байти 16–21 заголовка;",
      "використовує лише старі повідомлення: SetPower (21), GetPower (20), LightGet (101), LightSetColor (102), GetVersion (32), GetHostFirmware (14);",
      "після кожної команди читає стан для підтвердження.",
-     "Пізніше додано автопошук і кеш IP/MAC/site – звичайні команди беруть IP з кешу й самі його оновлюють, коли роутер видає нову адресу. Змінити Wi-Fi з робочої мережі на прошивці 1.5 по UDP не вдалося – для цього потрібні скидання і повторне налаштування."],
+     "Пізніше додано автопошук і кеш IP/MAC/site – звичайні команди беруть IP з кешу й самі його оновлюють, коли роутер видає нову адресу. Змінити Wi-Fi з робочої мережі на прошивці 1.5 по UDP не вдалося – для цього потрібні скидання і повторне налаштування. Код викладено на GitHub: [LIFX_bulb](https://github.com/DmitryPodyachev/LIFX_bulb)."],
     "Після скидання й налаштування на домашній роутер лампа доступна – ping, локальне керування, – але застосунок LIFX її не бачить ні на Android, ні на Ubuntu. Пояснив DNS:",
     ["Сучасний застосунок шукає пристрої через хмару й акаунт. Брокер, через який ця прошивка реєструється в хмарі, вимкнено.",
      "Тому хоч як налаштовуй мережу – у застосунку порожньо, хоча в локальній мережі лампа доступна.",
